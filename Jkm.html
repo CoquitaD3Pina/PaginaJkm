@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JKM Industrial | Fabricantes de Guantes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+/* Fix anchor offset for fixed nav */
+:target{scroll-margin-top:80px}
+body{font-family:'Open Sans',sans-serif;color:#222;background:#fff;overflow-x:hidden}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.08);display:flex;justify-content:space-between;align-items:center;padding:0 5vw;height:70px}
+.logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:36px;height:36px;background:#1a4fa3;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:22px;height:22px;color:#fff}
+.logo-text{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.15rem;color:#1a4fa3;line-height:1;letter-spacing:-0.01em}
+.logo-text span{display:block;font-weight:400;font-size:0.6rem;color:#666;letter-spacing:0.1em;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:#444;font-size:0.88rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:#1a4fa3}
+.nav-btn{background:#1a4fa3;color:#fff!important;padding:0.5rem 1.4rem;border-radius:4px;transition:background .2s!important}
+.nav-btn:hover{background:#2d6fd4!important}
+
+/* ─── HERO SLIDER ─── */
+.slider{position:relative;height:calc(100vh - 70px);margin-top:70px;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.slide.active{opacity:1}
+.slide-img{width:100%;height:100%;object-fit:cover}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,70,0.78) 0%,rgba(10,30,70,0.3) 60%,transparent 100%);pointer-events:none;z-index:1}
+.slide-content{position:absolute;top:50%;left:10vw;transform:translateY(-50%);max-width:520px;color:#fff;z-index:2}
+.slide-tag{display:inline-block;background:#f0c040;color:#111;font-family:'Montserrat',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:0.3rem 0.9rem;border-radius:2px;margin-bottom:1.2rem}
+.slide-content h1{font-family:'Montserrat',sans-serif;font-size:clamp(2.2rem,4.5vw,3.8rem);font-weight:800;line-height:1.1;margin-bottom:1rem}
+.slide-content p{font-size:1rem;line-height:1.7;opacity:0.88;margin-bottom:1.8rem;max-width:420px}
+.slide-cta{display:inline-block;background:#1a4fa3;color:#fff;text-decoration:none;padding:.8rem 2rem;border-radius:4px;font-family:'Montserrat',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;transition:background .2s,transform .15s}
+.slide-cta:hover{background:#2d6fd4;transform:translateY(-2px)}
+.slider-dots{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;gap:.6rem}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.4);cursor:pointer;transition:background .3s,transform .3s;border:none}
+.dot.active{background:#fff;transform:scale(1.2)}
+.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.15);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.25);color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;font-size:1.2rem}
+.slider-arrow:hover{background:rgba(255,255,255,0.25)}
+.slider-arrow.prev{left:2rem}
+.slider-arrow.next{right:2rem}
+
+/* ─── STRIP ─── */
+.strip{background:#1a4fa3;color:#fff;display:flex;justify-content:center;gap:4rem;padding:1.4rem 5vw;flex-wrap:wrap}
+.strip-item{display:flex;align-items:center;gap:.7rem;font-size:.85rem;font-weight:600;letter-spacing:.03em}
+.strip-item svg{width:20px;height:20px;opacity:.85}
+.strip-item a{color:#fff;text-decoration:none}
+.strip-item a:hover{text-decoration:underline}
+
+/* ─── SECTIONS ─── */
+section{padding:5rem 5vw}
+.sec-label{font-family:'Montserrat',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#1a4fa3;margin-bottom:.6rem}
+h2.sec-title{font-family:'Montserrat',sans-serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:#111;line-height:1.15;margin-bottom:1rem}
+.divider-blue{width:50px;height:3px;background:#1a4fa3;border-radius:2px;margin-bottom:1.5rem}
+
+/* ─── ABOUT ─── */
+.about{background:#f7f9fc;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-text p{color:#555;line-height:1.85;margin-bottom:1rem;font-size:.95rem}
+.about-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.tag{background:#e8eef8;color:#1a4fa3;font-size:.78rem;font-weight:600;padding:.38rem .9rem;border-radius:20px;letter-spacing:.03em}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.feat{display:flex;gap:.9rem;align-items:flex-start}
+.feat-ico{width:40px;height:40px;background:#e8eef8;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feat-ico svg{width:20px;height:20px;color:#1a4fa3}
+.feat h4{font-family:'Montserrat',sans-serif;font-size:.85rem;font-weight:700;color:#1a4fa3;margin-bottom:.25rem}
+.feat p{font-size:.8rem;color:#666;line-height:1.6}
+
+/* About image mosaic */
+.about-imgs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:10px}
+.about-imgs img{width:100%;height:100%;object-fit:cover;border-radius:8px;transition:transform .35s}
+.about-imgs img:hover{transform:scale(1.03)}
+.about-imgs img:first-child{grid-row:span 2;height:100%}
+
+/* ─── PRODUCTS ─── */
+.products{background:#fff}
+.prod-header{text-align:center;margin-bottom:3rem}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.prod-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.07);transition:transform .3s,box-shadow .3s;cursor:pointer;text-decoration:none;color:inherit}
+.prod-card:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(26,79,163,.15)}
+.prod-card-img{height:200px;overflow:hidden;position:relative}
+.prod-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.prod-card:hover .prod-card-img img{transform:scale(1.07)}
+.prod-card-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.prod-badge{position:absolute;top:12px;left:12px;background:#1a4fa3;color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .7rem;border-radius:3px}
+.prod-card-body{padding:1.4rem}
+.prod-card-body h3{font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:700;color:#111;margin-bottom:.4rem}
+.prod-card-body p{font-size:.82rem;color:#666;line-height:1.6}
+.prod-card-footer{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.4rem;border-top:1px solid #f0f2f6}
+.prod-card-footer span{font-size:.78rem;color:#1a4fa3;font-weight:600}
+.prod-card-footer svg{width:18px;height:18px;color:#1a4fa3}
+
+/* ─── QUALITY ─── */
+.quality{background:#1a4fa3;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.quality .sec-label{color:#f0c040}
+.quality h2{color:#fff}
+.quality-items{display:flex;flex-direction:column;gap:1.5rem;margin-top:1.5rem}
+.q-item{display:flex;gap:1rem;align-items:flex-start}
+.q-num{font-family:'Montserrat',sans-serif;font-size:2.5rem;font-weight:800;color:rgba(255,255,255,.15);line-height:1;flex-shrink:0;width:50px}
+.q-body h4{font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:700;color:#f0c040;margin-bottom:.3rem}
+.q-body p{font-size:.83rem;line-height:1.7;opacity:.85}
+.quality-img{border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.quality-img img{width:100%;height:420px;object-fit:cover}
+
+/* ─── CTA STRIP ─── */
+.cta-strip{background:#f7f9fc;text-align:center;padding:4rem 5vw}
+.cta-strip h2{font-family:'Montserrat',sans-serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:800;color:#111;margin-bottom:.8rem}
+.cta-strip p{color:#666;max-width:500px;margin:0 auto 2rem;line-height:1.7}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-blue{display:inline-flex;align-items:center;gap:.5rem;background:#1a4fa3;color:#fff;text-decoration:none;padding:.85rem 2rem;border-radius:4px;font-family:'Montserrat',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.05em;transition:background .2s,transform .15s}
+.btn-blue:hover{background:#2d6fd4;transform:translateY(-2px)}
+.btn-outline{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:#1a4fa3;border:2px solid #1a4fa3;text-decoration:none;padding:.85rem 2rem;border-radius:4px;font-family:'Montserrat',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.05em;transition:all .2s}
+.btn-outline:hover{background:#1a4fa3;color:#fff}
+
+/* ─── CONTACT ─── */
+.contact{background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+.cinfo{display:flex;flex-direction:column;gap:1.5rem;margin-top:.5rem}
+.citem{display:flex;gap:1rem;align-items:flex-start}
+.cico{width:44px;height:44px;background:#e8eef8;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cico svg{width:20px;height:20px;color:#1a4fa3}
+.clabel{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;margin-bottom:.2rem}
+.cval{font-size:.9rem;line-height:1.6;color:#333}
+.cval a{color:#1a4fa3;text-decoration:none}
+.cval a:hover{text-decoration:underline}
+.cform{display:flex;flex-direction:column;gap:.9rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.fg{display:flex;flex-direction:column;gap:.35rem}
+.fg label{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#888}
+.fg input,.fg textarea,.fg select{border:1.5px solid #dde3ef;border-radius:5px;padding:.75rem 1rem;font-family:'Open Sans',sans-serif;font-size:.88rem;color:#222;outline:none;transition:border-color .2s;width:100%;background:#fff}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:#1a4fa3}
+.fg textarea{resize:vertical;min-height:90px}
+
+/* ─── FOOTER ─── */
+footer{background:#0b1a35;color:#aab8d4;padding:2.5rem 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.foot-logo{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.1rem;color:#fff}
+.foot-logo span{color:#f0c040}
+footer p{font-size:.78rem}
+.foot-link{color:#aab8d4;text-decoration:none;font-size:.78rem;transition:color .2s}
+.foot-link:hover{color:#fff}
+
+/* ─── BOT ─── */
+.bot-btn{position:fixed;bottom:1.8rem;right:1.8rem;z-index:9999;width:58px;height:58px;border-radius:50%;background:#1a4fa3;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 24px rgba(26,79,163,.5);transition:transform .2s,box-shadow .2s}
+.bot-btn:hover{transform:scale(1.1);box-shadow:0 8px 32px rgba(26,79,163,.65)}
+.bot-btn svg{width:26px;height:26px;color:#fff}
+.bot-pulse{position:absolute;top:-3px;right:-3px;width:15px;height:15px;background:#22c55e;border-radius:50%;border:2px solid #fff;animation:pulse-ring 2s infinite}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+
+.bot-win{position:fixed;bottom:5.2rem;right:1.8rem;z-index:9998;width:360px;max-height:530px;background:#fff;border-radius:14px;box-shadow:0 10px 50px rgba(0,0,0,.18);display:flex;flex-direction:column;transform:scale(0.88) translateY(20px);opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.4,0,.2,1);border:1px solid #e8eef8}
+.bot-win.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+.bot-hd{background:#1a4fa3;padding:1rem 1.2rem;border-radius:14px 14px 0 0;display:flex;align-items:center;gap:.8rem}
+.bot-av{width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bot-av svg{width:20px;height:20px;color:#fff}
+.bot-info h4{font-size:.9rem;font-weight:700;color:#fff;font-family:'Montserrat',sans-serif}
+.bot-info p{font-size:.7rem;color:#a0d4ff}
+.bot-x{margin-left:auto;color:rgba(255,255,255,.7);cursor:pointer;font-size:1.4rem;line-height:1;background:none;border:none}
+.bot-x:hover{color:#fff}
+.bot-msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.7rem;scrollbar-width:thin}
+.bmsg{max-width:86%;padding:.6rem .9rem;border-radius:10px;font-size:.84rem;line-height:1.55;white-space:pre-wrap}
+.bmsg.b{background:#f0f4fb;color:#222;align-self:flex-start;border-radius:10px 10px 10px 2px}
+.bmsg.u{background:#1a4fa3;color:#fff;align-self:flex-end;border-radius:10px 10px 2px 10px}
+.bot-opts{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1rem .8rem}
+.bopt{background:#fff;border:1.5px solid #1a4fa3;color:#1a4fa3;padding:.38rem .85rem;border-radius:20px;font-size:.77rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Open Sans',sans-serif}
+.bopt:hover{background:#1a4fa3;color:#fff}
+.bot-inp-row{padding:.8rem 1rem;border-top:1px solid #e8eef8;display:flex;gap:.5rem}
+.binp{flex:1;border:1.5px solid #dde3ef;border-radius:20px;padding:.55rem .9rem;font-family:'Open Sans',sans-serif;font-size:.84rem;outline:none;transition:border-color .2s}
+.binp:focus{border-color:#1a4fa3}
+.bsend{background:#1a4fa3;border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+.bsend:hover{background:#2d6fd4}
+.bsend svg{width:15px;height:15px}
+.typing{display:flex;gap:4px;align-items:center}
+.typing span{width:7px;height:7px;background:#aaa;border-radius:50%;animation:tdot 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,80%,100%{transform:scale(0.65);opacity:.5}40%{transform:scale(1);opacity:1}}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* ─── MODAL ─── */
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,20,50,0.6);backdrop-filter:blur(4px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-backdrop.open{opacity:1;pointer-events:all}
+.modal{background:#fff;border-radius:14px;max-width:780px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.25);transform:scale(0.94) translateY(20px);transition:transform .25s,opacity .25s;opacity:0;scrollbar-width:thin}
+.modal-backdrop.open .modal{transform:scale(1) translateY(0);opacity:1}
+.modal-header{position:relative;height:260px;overflow:hidden;border-radius:14px 14px 0 0;background:#e8eef8;display:flex;align-items:center;justify-content:center;font-size:5rem}
+.modal-header img{width:100%;height:100%;object-fit:cover}
+.modal-header-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,20,50,0.7) 0%,transparent 60%);pointer-events:none}
+.modal-header-title{position:absolute;bottom:1.2rem;left:1.5rem;color:#fff;font-family:'Montserrat',sans-serif;font-size:1.5rem;font-weight:800;line-height:1.1}
+.modal-header-badge{position:absolute;top:1rem;left:1.5rem;background:#1a4fa3;color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .8rem;border-radius:3px}
+.modal-close{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:1}
+.modal-close:hover{background:rgba(255,255,255,.35)}
+.modal-body{padding:1.8rem 2rem}
+.modal-body h3{font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:800;color:#111;margin-bottom:.5rem}
+.modal-desc{color:#555;line-height:1.8;font-size:.92rem;margin-bottom:1.5rem}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.modal-info-box{background:#f7f9fc;border:1px solid #e8eef8;border-radius:8px;padding:1rem}
+.modal-info-box h4{font-family:'Montserrat',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#1a4fa3;margin-bottom:.5rem}
+.modal-info-box p,.modal-info-box li{font-size:.84rem;color:#444;line-height:1.7}
+.modal-info-box ul{padding-left:1.1rem}
+.modal-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.modal-tag{background:#e8eef8;color:#1a4fa3;font-size:.75rem;font-weight:600;padding:.3rem .8rem;border-radius:20px}
+.modal-footer{display:flex;gap:1rem;padding-top:1rem;border-top:1px solid #f0f2f6;flex-wrap:wrap}
+.modal-btn-order{flex:1;background:#1a4fa3;color:#fff;border:none;padding:.85rem 1.5rem;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.modal-btn-order:hover{background:#2d6fd4}
+.modal-btn-contact{flex:1;background:transparent;color:#1a4fa3;border:2px solid #1a4fa3;padding:.85rem 1.5rem;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none}
+.modal-btn-contact:hover{background:#1a4fa3;color:#fff}
+@media(max-width:600px){.modal-grid{grid-template-columns:1fr}.modal-header{height:200px}.modal-body{padding:1.2rem}}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hero{height:auto;min-height:90vw}
+  section{padding:3rem 5vw}
+  .about,.quality,.contact{grid-template-columns:1fr;gap:2.5rem}
+  .about-imgs{display:none}
+  .quality-img{display:none}
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .frow{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center}
+  .bot-win{width:calc(100vw - 2rem);right:1rem;bottom:5rem}
+  .strip{gap:1.5rem}
+}
+@media(max-width:500px){.prod-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo-wrap" href="#">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></div>
+    <div class="logo-text">JKM Industrial<span>Fabricantes de guantes</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#contacto" class="nav-btn">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- SLIDER -->
+<div class="slider" id="inicio">
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <img class="slide-img" src="https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000051-4fcd450c58/DSC02434-6.JPG?ph=96ea4043a6" alt="Guantes JKM" onerror="this.style.background='linear-gradient(135deg,#0b1a35 0%,#1a4fa3 100%)'">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-tag">100% Mexicana</div>
+      <h1>Extenso surtido de<br><em style="font-style:normal;color:#f0c040">Guantes</em></h1>
+      <p>Fabricantes directos de guantes desechables y de protección para la industria nacional.</p>
+      <a href="#productos" class="slide-cta">Ver catálogo</a>
+    </div>
+  </div>
+  <!-- Slide 2 -->
+  <div class="slide">
+    <img class="slide-img" src="https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000030-2a2e82b27a/IMG_20150616_102353567_HDR.jpg?ph=96ea4043a6" alt="Planta JKM" onerror="this.style.background='linear-gradient(135deg,#0b2a5e 0%,#1a4fa3 100%)'">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-tag">Protección personal</div>
+      <h1>Equipo de<br><em style="font-style:normal;color:#f0c040">Protección</em></h1>
+      <p>Cofias, mandiles, cubrebocas y más artículos desechables de calidad industrial.</p>
+      <a href="#productos" class="slide-cta">Ver productos</a>
+    </div>
+  </div>
+  <!-- Slide 3 -->
+  <div class="slide">
+    <img class="slide-img" src="https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000024-6de606ee07/GUANTE%20DE%20LATEX.jpg?ph=96ea4043a6" alt="Guante Látex" onerror="this.style.background='linear-gradient(135deg,#0a2048 0%,#1a4fa3 100%)'">
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-tag">Alta resistencia</div>
+      <h1>Guantes de<br><em style="font-style:normal;color:#f0c040">Látex y Nitrilo</em></h1>
+      <p>Con y sin polvo. Para uso médico, alimentario y manufactura. Varios tamaños disponibles.</p>
+      <a href="#contacto" class="slide-cta">Solicitar cotización</a>
+    </div>
+  </div>
+
+  <button class="slider-arrow prev" onclick="moveSlide(-1)">&#8592;</button>
+  <button class="slider-arrow next" onclick="moveSlide(1)">&#8594;</button>
+  <div class="slider-dots" id="dots"></div>
+</div>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg><div>Llámanos &nbsp;<a href="tel:5559317057">(55) 59 31 70 57</a></div></div>
+  <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><div>Escríbenos &nbsp;<a href="/cdn-cgi/l/email-protection#9af0f1f7c5fdeffbf4eeffe9daf2f5eef7fbf3f6b4f9f5f7"><span class="__cf_email__" data-cfemail="deb4b5b381b9abbfb0aabbad9eb6b1aab3bfb7b2f0bdb1b3">[email&#160;protected]</span></a></div></div>
+  <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div>Ecatepec, Estado de México</div></div>
+</div>
+
+<!-- NOSOTROS -->
+<section class="about" id="nosotros">
+  <div class="about-text reveal">
+    <div class="sec-label">Nosotros</div>
+    <h2 class="sec-title">Empresa 100% Mexicana</h2>
+    <div class="divider-blue"></div>
+    <p>Somos JKM Industrial S.A. de C.V., fabricantes directos de guantes y artículos de protección desechables. Llevamos más de 20 años sirviendo a la industria alimentaria, médica y de manufactura de México.</p>
+    <p>Al ser fabricantes directos, garantizamos calidad superior y precios competitivos, sin intermediarios.</p>
+    <div class="about-tags">
+      <span class="tag">Guantes desechables</span>
+      <span class="tag">Polietileno</span>
+      <span class="tag">Látex</span>
+      <span class="tag">Nitrilo</span>
+      <span class="tag">Cofias</span>
+      <span class="tag">Mandiles</span>
+    </div>
+    <div class="about-features">
+      <div class="feat">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><h4>Calidad</h4><p>Cada pieza pasa por estrictos controles de calidad antes de salir de fábrica.</p></div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div><h4>Entrega rápida</h4><p>Envíos a toda la república con tiempos de entrega competitivos.</p></div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div><h4>Precios directos</h4><p>Sin intermediarios. Precio de fábrica para mayoristas y menudeo.</p></div>
+      </div>
+      <div class="feat">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div><h4>Atención personalizada</h4><p>Un asesor dedicado para cada cliente. Pedidos a la medida.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="about-imgs reveal">
+    <img src="https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000030-2a2e82b27a/IMG_20150616_102353567_HDR.jpg?ph=96ea4043a6" alt="Planta" onerror="this.style.background='#e8eef8'">
+    <img src="https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000043-312fe322b2/20150123_135838.jpg?ph=96ea4043a6" alt="Producto" onerror="this.style.background='#dde8f5'">
+    <img src="https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000034-e663fe75c1/2995319_264478.jpg?ph=96ea4043a6" alt="Cofia" onerror="this.style.background='#ccdaef'">
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="productos">
+  <div class="prod-header reveal">
+    <div class="sec-label">Catálogo</div>
+    <h2 class="sec-title">Nuestros Productos</h2>
+    <div class="divider-blue" style="margin:0 auto 1rem"></div>
+    <p style="color:#666;max-width:520px;margin:0 auto;font-size:.9rem">Contamos con un extenso surtido de artículos de protección desechable para cada necesidad industrial.</p>
+  </div>
+  <div class="prod-grid reveal">
+    <div class="prod-card" onclick="openModal('polietileno')">
+      <div class="prod-card-img">
+        <img src="https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000051-4fcd450c58/DSC02434-6.JPG?ph=96ea4043a6" alt="Guante Polietileno" onerror="this.parentElement.style.background='#e8eef8';this.style.display='none'">
+        <div class="prod-badge">Popular</div>
+      </div>
+      <div class="prod-card-body"><h3>Guante de Polietileno</h3><p>Baja densidad. Ideal para alimentos, industria química y uso general. Paquetes de 50 cajas × 100 guantes.</p></div>
+      <div class="prod-card-footer"><span>Ver más</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+    <div class="prod-card" onclick="openModal('polipapel')">
+      <div class="prod-card-img" style="background:#d6e4f5;display:flex;align-items:center;justify-content:center;font-size:3.5rem">🧤
+        <div class="prod-badge">Alta densidad</div>
+      </div>
+      <div class="prod-card-body"><h3>Guante de Polipapel</h3><p>Alta densidad. Resistencia superior para trabajos más exigentes. Paquetes de 50 cajas × 100 guantes.</p></div>
+      <div class="prod-card-footer"><span>Ver más</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+    <div class="prod-card" onclick="openModal('latex')">
+      <div class="prod-card-img">
+        <img src="https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000024-6de606ee07/GUANTE%20DE%20LATEX.jpg?ph=96ea4043a6" alt="Guante Látex" onerror="this.parentElement.style.background='#e8eef8';this.style.display='none'">
+      </div>
+      <div class="prod-card-body"><h3>Guante de Látex</h3><p>Alta resistencia y tacto preciso. Para uso médico, limpieza y manejo de químicos. Con y sin polvo.</p></div>
+      <div class="prod-card-footer"><span>Ver más</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+    <div class="prod-card" onclick="openModal('nitrilo')">
+      <div class="prod-card-img">
+        <img src="https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000025-c0d4cc1cfa/GUANTE%20DE%20NITRILO.jpg?ph=96ea4043a6" alt="Guante Nitrilo" onerror="this.parentElement.style.background='#e8eef8';this.style.display='none'">
+        <div class="prod-badge">Sin látex</div>
+      </div>
+      <div class="prod-card-body"><h3>Guante de Nitrilo</h3><p>Sin látex. Resistencia superior a químicos y aceites. Opción para personas con alergia al látex.</p></div>
+      <div class="prod-card-footer"><span>Ver más</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+    <div class="prod-card" onclick="openModal('cofia')">
+      <div class="prod-card-img" style="background:#e8eef8;display:flex;align-items:center;justify-content:center;font-size:3.5rem">🧢</div>
+      <div class="prod-card-body"><h3>Cofia Desechable</h3><p>De polipropileno. Ligera y transpirable. Normas de higiene para la industria alimentaria y hospitalaria.</p></div>
+      <div class="prod-card-footer"><span>Ver más</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+    <div class="prod-card" onclick="openModal('mandil')">
+      <div class="prod-card-img" style="background:#dde8f5;display:flex;align-items:center;justify-content:center;font-size:3.5rem">🥼</div>
+      <div class="prod-card-body"><h3>Mandil Desechable</h3><p>De polietileno. Protección frontal vs salpicaduras. Para carnicerías, cocinas industriales y laboratorios.</p></div>
+      <div class="prod-card-footer"><span>Ver más</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+    <div class="prod-card" onclick="openModal('cubrebocas')">
+      <div class="prod-card-img" style="background:#ccdaef;display:flex;align-items:center;justify-content:center;font-size:3.5rem">😷</div>
+      <div class="prod-card-body"><h3>Cubrebocas Desechable</h3><p>3 capas de protección. Elástico ajustable. Uso médico, industrial y cotidiano.</p></div>
+      <div class="prod-card-footer"><span>Ver más</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MODALES ─── -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header" id="mImg">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-header-overlay"></div>
+      <div class="modal-header-badge" id="mBadge"></div>
+      <div class="modal-header-title" id="mTitle"></div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc" id="mDesc"></p>
+      <div class="modal-tags" id="mTags"></div>
+      <div class="modal-grid">
+        <div class="modal-info-box"><h4>📦 Presentación</h4><p id="mPresentacion"></p></div>
+        <div class="modal-info-box"><h4>📐 Tallas disponibles</h4><p id="mTallas"></p></div>
+        <div class="modal-info-box"><h4>✅ Usos recomendados</h4><ul id="mUsos"></ul></div>
+        <div class="modal-info-box"><h4>🏭 Material</h4><p id="mMaterial"></p></div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn-order" onclick="pedirProducto()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Hacer pedido
+        </button>
+        <a href="#contacto" class="modal-btn-contact" onclick="closeModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Solicitar cotización
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUALITY -->
+<section class="quality">
+  <div class="reveal">
+    <div class="sec-label">Por qué elegirnos</div>
+    <h2 class="sec-title">Calidad en cada detalle</h2>
+    <div class="divider-blue" style="background:#f0c040;margin-bottom:1.5rem"></div>
+    <div class="quality-items">
+      <div class="q-item"><div class="q-num">01</div><div class="q-body"><h4>Duración</h4><p>Nuestros productos pasan por estándares de calidad basados en estudios de desgaste y reacción con herramientas, químicos y otros materiales.</p></div></div>
+      <div class="q-item"><div class="q-num">02</div><div class="q-body"><h4>Resistencia</h4><p>Selección estricta de insumos: materiales, hilos y tratamientos para lograr resistencia exterior con suavidad interior, facilitando su manejo.</p></div></div>
+      <div class="q-item"><div class="q-num">03</div><div class="q-body"><h4>Revisión pieza a pieza</h4><p>Personal altamente calificado supervisa cada producto individualmente para evitar demoras y garantizar la calidad del pedido.</p></div></div>
+      <div class="q-item"><div class="q-num">04</div><div class="q-body"><h4>Fabricación propia</h4><p>Máquinas de alta calidad y procesos propios garantizan consistencia y resistencia en cada producto que fabricamos.</p></div></div>
+    </div>
+  </div>
+  <div class="quality-img reveal">
+    <img src="https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000069-1a7981bd08/img169%20%282%29.jpg?ph=96ea4043a6" alt="JKM calidad" onerror="this.style.background='#0f3070';this.alt=''">
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-strip reveal">
+  <h2>¿No encontraste lo que buscabas?</h2>
+  <p>Contáctanos por teléfono o correo. Un asesor te atenderá con gusto y te ayudará a encontrar el producto ideal.</p>
+  <div class="cta-btns">
+    <a href="tel:5559317057" class="btn-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg>Llámanos</a>
+    <a href="/cdn-cgi/l/email-protection#abc1c0c6f4ccdecac5dfced8ebc3c4dfc6cac2c785c8c4c6" class="btn-outline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Enviar correo</a>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="reveal">
+    <div class="sec-label">Contacto</div>
+    <h2 class="sec-title">Estamos a tus órdenes</h2>
+    <div class="divider-blue"></div>
+    <div class="cinfo">
+      <div class="citem">
+        <div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="clabel">Dirección</div><div class="cval">1ra. Privada Fco. Villa No. 17<br>Santo Tomás Chiconautla, Ecatepec<br>Estado de México C.P. 55068</div></div>
+      </div>
+      <div class="citem">
+        <div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg></div>
+        <div><div class="clabel">Teléfonos</div><div class="cval"><a href="tel:5559317057">(55) 59 31 70 57</a> &nbsp;·&nbsp; <a href="tel:5559317058">(55) 59 31 70 58</a></div></div>
+      </div>
+      <div class="citem">
+        <div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="clabel">Correo</div><div class="cval"><a href="/cdn-cgi/l/email-protection#d2b8b9bf8db5a7b3bca6b7a192babda6bfb3bbbefcb1bdbf"><span class="__cf_email__" data-cfemail="b0dadbddefd7c5d1dec4d5c3f0d8dfc4ddd1d9dc9ed3dfdd">[email&#160;protected]</span></a></div></div>
+      </div>
+      <div class="citem">
+        <div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+        <div><div class="clabel">Facebook</div><div class="cval"><a href="https://www.facebook.com/JKM-Industrial-sa-de-cv-188600955014135/" target="_blank">JKM Industrial S.A. de C.V.</a></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="cform reveal">
+    <p style="color:#666;font-size:.88rem;margin-bottom:.5rem">Envíanos un mensaje y te respondemos a la brevedad.</p>
+    <div class="frow">
+      <div class="fg"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+      <div class="fg"><label>Empresa</label><input type="text" placeholder="Tu empresa"></div>
+    </div>
+    <div class="fg"><label>Correo</label><input type="email" placeholder="correo@empresa.com"></div>
+    <div class="fg"><label>Producto de interés</label>
+      <select>
+        <option value="">Selecciona un producto</option>
+        <option>Guante de polietileno</option>
+        <option>Guante de látex</option>
+        <option>Guante de nitrilo</option>
+        <option>Cofia desechable</option>
+        <option>Mandil desechable</option>
+        <option>Otro / Varios</option>
+      </select>
+    </div>
+    <div class="fg"><label>Mensaje</label><textarea placeholder="¿En qué podemos ayudarte?"></textarea></div>
+    <button class="btn-blue" onclick="alert('¡Gracias! Te contactaremos pronto.')" style="border:none;cursor:pointer">Enviar mensaje</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">JKM <span>Industrial</span></div>
+  <p>© 2024 JKM Industrial S.A. de C.V. · Todos los derechos reservados</p>
+  <a href="https://www.facebook.com/JKM-Industrial-sa-de-cv-188600955014135/" target="_blank" class="foot-link">Facebook →</a>
+</footer>
+
+<!-- BOT -->
+<button class="bot-btn" onclick="toggleBot()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><path d="M8 15h.01M12 15h.01M16 15h.01"/></svg>
+  <div class="bot-pulse"></div>
+</button>
+
+<div class="bot-win" id="botWin">
+  <div class="bot-hd">
+    <div class="bot-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><path d="M8 15h.01M12 15h.01M16 15h.01"/></svg></div>
+    <div class="bot-info"><h4>Asistente JKM</h4><p>● En línea ahora</p></div>
+    <button class="bot-x" onclick="toggleBot()">×</button>
+  </div>
+  <div class="bot-msgs" id="botMsgs"></div>
+  <div class="bot-opts" id="botOpts"></div>
+  <div class="bot-inp-row">
+    <input class="binp" id="botInp" placeholder="Escribe tu mensaje..." onkeypress="if(event.key==='Enter')sendMsg()">
+    <button class="bsend" onclick="sendMsg()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── SLIDER ──
+let cur=0;
+const slides=document.querySelectorAll('.slide');
+const dotsEl=document.getElementById('dots');
+slides.forEach((_,i)=>{const d=document.createElement('button');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dotsEl.appendChild(d);});
+function goTo(n){slides[cur].classList.remove('active');document.querySelectorAll('.dot')[cur].classList.remove('active');cur=(n+slides.length)%slides.length;slides[cur].classList.add('active');document.querySelectorAll('.dot')[cur].classList.add('active');}
+function moveSlide(d){goTo(cur+d);}
+setInterval(()=>moveSlide(1),5000);
+
+// ── MODAL DATA ──
+const PRODUCTOS_DATA = {
+  polietileno: {
+    title: 'Guante de Polietileno',
+    badge: 'Baja densidad · Popular',
+    img: 'https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000051-4fcd450c58/DSC02434-6.JPG?ph=96ea4043a6',
+    emoji: '🧤',
+    desc: 'El Guante de Polietileno de baja densidad es ideal para trabajos que requieren higiene y protección básica. Fabricado con polietileno de primera calidad, ofrece una barrera efectiva contra contaminantes, suciedad y humedad. Su diseño ambidiestro permite usarlo en cualquier mano, y su acabado suave facilita el manejo de objetos con precisión.',
+    tags: ['Desechable', 'Ambidiestro', 'Sin polvo', 'Translúcido'],
+    presentacion: 'Paquetes de 50 cajas. Cada caja contiene 100 guantes (5,000 guantes por paquete).',
+    tallas: 'Talla única. Se ajusta a la mayoría de las manos adultas.',
+    usos: ['Industria alimentaria y carnicerías', 'Manipulación de alimentos', 'Limpieza general', 'Laboratorios', 'Uso doméstico e industrial'],
+    material: 'Polietileno de baja densidad (LDPE). Sin látex, sin polvo. Apto para contacto con alimentos.',
+    botName: 'Guante de Polietileno'
+  },
+  polipapel: {
+    title: 'Guante de Polipapel',
+    badge: 'Alta densidad',
+    img: '',
+    emoji: '🧤',
+    desc: 'El Guante de Polipapel de alta densidad ofrece mayor resistencia y durabilidad frente a trabajos más exigentes. Su material de alta densidad brinda mejor protección contra perforaciones menores y desgaste, manteniéndose cómodo durante largas jornadas de trabajo.',
+    tags: ['Alta densidad', 'Mayor resistencia', 'Desechable', 'Ambidiestro'],
+    presentacion: 'Paquetes de 50 cajas. Cada caja contiene 100 guantes (5,000 guantes por paquete).',
+    tallas: 'Talla única. Diseño amplio que se adapta a diferentes tamaños de mano.',
+    usos: ['Trabajos de empaque y embalaje', 'Industria manufacturera', 'Manejo de materiales', 'Agricultura', 'Limpieza industrial'],
+    material: 'Polietileno de alta densidad (HDPE). Sin látex, sin polvo. Alta resistencia al desgarro.',
+    botName: 'Guante de Polipapel'
+  },
+  latex: {
+    title: 'Guante de Látex',
+    badge: 'Con y sin polvo',
+    img: 'https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000024-6de606ee07/GUANTE%20DE%20LATEX.jpg?ph=96ea4043a6',
+    emoji: '🧤',
+    desc: 'El Guante de Látex combina alta resistencia con una sensibilidad táctil excepcional. Su material elástico se adapta perfectamente a la forma de la mano, ofreciendo comodidad y precisión en procedimientos delicados. Disponible en versión con polvo (para facilitar su colocación) y sin polvo (ideal para usos médicos y alimentarios).',
+    tags: ['Con polvo', 'Sin polvo', 'Alta elasticidad', 'Ambidiestro', 'Texturizado'],
+    presentacion: 'Cajas de 100 piezas. Disponible en presentaciones de caja individual o por mayoreo.',
+    tallas: 'S (Chico) · M (Mediano) · L (Grande) · XL (Extra Grande)',
+    usos: ['Procedimientos médicos y dentales', 'Laboratorios clínicos', 'Limpieza y desinfección', 'Industria química', 'Manipulación de alimentos'],
+    material: 'Látex natural de caucho. Alta elasticidad y resistencia a químicos diluidos. Textura en la palma para mejor agarre.',
+    botName: 'Guante de Látex con polvo'
+  },
+  nitrilo: {
+    title: 'Guante de Nitrilo',
+    badge: 'Sin látex',
+    img: 'https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000025-c0d4cc1cfa/GUANTE%20DE%20NITRILO.jpg?ph=96ea4043a6',
+    emoji: '🧤',
+    desc: 'El Guante de Nitrilo es la alternativa libre de látex con mayor resistencia química del mercado. Ideal para personas con alergia al látex, ofrece una protección superior frente a aceites, solventes, grasas y químicos agresivos. Su color azul característico facilita la detección de contaminación.',
+    tags: ['Sin látex', 'Sin polvo', 'Color azul', 'Alta resistencia química'],
+    presentacion: 'Cajas de 100 piezas. Disponible en presentaciones de caja individual o por mayoreo.',
+    tallas: 'S (Chico) · M (Mediano) · L (Grande) · XL (Extra Grande)',
+    usos: ['Industria automotriz y mecánica', 'Laboratorios y química', 'Sector médico y dental', 'Tatuadores y estéticas', 'Manejo de alimentos'],
+    material: 'Nitrilo sintético (NBR). 100% libre de látex. Resistente a aceites, gasolinas, ácidos y álcalis diluidos.',
+    botName: 'Guante de Nitrilo'
+  },
+  cofia: {
+    title: 'Cofia Desechable',
+    badge: 'Polipropileno',
+    img: 'https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000034-e663fe75c1/2995319_264478.jpg?ph=96ea4043a6',
+    emoji: '🧢',
+    desc: 'La Cofia Desechable de polipropileno es un artículo de higiene esencial para la industria alimentaria, farmacéutica y hospitalaria. Su material no tejido (non-woven) es transpirable y ligero, garantizando comodidad durante largas jornadas sin sacrificar la protección. El elástico perimetral asegura un ajuste firme y seguro.',
+    tags: ['Non-woven', 'Transpirable', 'Elástico ajustable', 'Color blanco'],
+    presentacion: 'Bolsas de 100 piezas. Disponible por bolsa o en cajas de 10 bolsas (1,000 piezas).',
+    tallas: 'Talla única con elástico perimetral. Se ajusta a cabezas de 54 a 62 cm de circunferencia.',
+    usos: ['Industria alimentaria y empacadoras', 'Hospitales y clínicas', 'Laboratorios farmacéuticos', 'Cocinas industriales y restaurantes', 'Plantas de manufactura'],
+    material: 'Polipropileno no tejido (PP Non-Woven). Libre de látex. Ligero y transpirable. Color blanco estándar.',
+    botName: 'Cofia de Polipropileno'
+  },
+  mandil: {
+    title: 'Mandil Desechable',
+    badge: 'Polietileno',
+    img: 'https://96ea4043a6.cbaul-cdnwnd.com/1e2ac52f206d026826474905c00663dd/200000043-312fe322b2/20150123_135838.jpg?ph=96ea4043a6',
+    emoji: '🥼',
+    desc: 'El Mandil Desechable de polietileno ofrece protección frontal confiable contra salpicaduras, líquidos y suciedad. Su diseño con cuello y cintura ajustables facilita su colocación y se adapta a diferentes complexiones. Perfecto para ambientes donde se requiere higiene constante y cambio frecuente de protección.',
+    tags: ['Impermeable', 'Ligero', 'Ajustable', 'Desechable'],
+    presentacion: 'Bolsas de 100 piezas. Disponible por bolsa o en cajas de 10 bolsas.',
+    tallas: 'Talla única. Medidas aproximadas: 68 cm de ancho × 107 cm de largo.',
+    usos: ['Carnicerías y pescaderías', 'Cocinas industriales y restaurantes', 'Laboratorios y clínicas', 'Industria química', 'Limpieza y mantenimiento'],
+    material: 'Polietileno de baja densidad (LDPE). Impermeable y resistente a salpicaduras. Sin látex.',
+    botName: 'Mandil Desechable'
+  },
+  cubrebocas: {
+    title: 'Cubrebocas Desechable',
+    badge: '3 capas',
+    img: '',
+    emoji: '😷',
+    desc: 'El Cubrebocas Desechable de 3 capas ofrece filtración eficiente de partículas, polvo y microorganismos en suspensión. Su diseño plisado se expande para cubrir cómodamente nariz y barbilla, mientras que el clip nasal ajustable garantiza un sellado hermético personalizado. La capa intermedia de meltblown actúa como filtro principal.',
+    tags: ['3 capas', 'Meltblown', 'Clip nasal', 'Elásticos suaves'],
+    presentacion: 'Cajas de 50 piezas. Disponible por caja o en presentaciones de 10 cajas (500 piezas).',
+    tallas: 'Talla única para adultos. Diseño plisado ajustable.',
+    usos: ['Entornos médicos y hospitalarios', 'Industria alimentaria', 'Manufactura y talleres', 'Uso cotidiano y oficinas', 'Zonas de alta concentración de partículas'],
+    material: '3 capas: tela no tejida exterior + filtro meltblown interior + tela suave interior. Elásticos de oreja suaves. Clip nasal metálico ajustable.',
+    botName: 'Cubrebocas'
+  }
+};
+
+let modalProductoActual = '';
+
+function openModal(id) {
+  const d = PRODUCTOS_DATA[id];
+  if (!d) return;
+  modalProductoActual = d.botName;
+
+  // Header image or emoji
+  const mImg = document.getElementById('mImg');
+  const existingImg = mImg.querySelector('img');
+  if (existingImg) existingImg.remove();
+  if (d.img) {
+    const img = document.createElement('img');
+    img.src = d.img;
+    img.alt = d.title;
+    img.onerror = () => { img.remove(); mImg.style.fontSize = '5rem'; mImg.innerHTML += d.emoji; };
+    mImg.insertBefore(img, mImg.firstChild);
+  } else {
+    mImg.style.fontSize = '5rem';
+    // keep emoji as text content
+    const span = document.createElement('span');
+    span.textContent = d.emoji;
+    mImg.insertBefore(span, mImg.firstChild);
+  }
+
+  document.getElementById('mBadge').textContent = d.badge;
+  document.getElementById('mTitle').textContent = d.title;
+  document.getElementById('mDesc').textContent = d.desc;
+
+  // Tags
+  const tagsEl = document.getElementById('mTags');
+  tagsEl.innerHTML = '';
+  d.tags.forEach(t => { const s = document.createElement('span'); s.className = 'modal-tag'; s.textContent = t; tagsEl.appendChild(s); });
+
+  document.getElementById('mPresentacion').textContent = d.presentacion;
+  document.getElementById('mTallas').textContent = d.tallas;
+
+  const usosEl = document.getElementById('mUsos');
+  usosEl.innerHTML = '';
+  d.usos.forEach(u => { const li = document.createElement('li'); li.textContent = u; usosEl.appendChild(li); });
+
+  document.getElementById('mMaterial').textContent = d.material;
+
+  document.getElementById('modalBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+  // Clean emoji span
+  const mImg = document.getElementById('mImg');
+  const span = mImg.querySelector('span');
+  if (span) span.remove();
+  mImg.style.fontSize = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalBackdrop')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function pedirProducto() {
+  closeModal();
+  // Scroll to bottom-right bot button area and open bot
+  if (!botOpen) toggleBot();
+  setTimeout(async () => {
+    document.getElementById('botOpts').innerHTML = '';
+    document.getElementById('botMsgs').innerHTML = '';
+    step = 'prod';
+    order = {};
+    await bSay('¡Hola! Veo que te interesa el ' + modalProductoActual + '. ¡Vamos a hacer tu pedido!', 700);
+    // Simulate product selection
+    order.prod = modalProductoActual;
+    if (SIN_TALLA.includes(modalProductoActual)) {
+      order.talla = 'N/A'; step = 'cant';
+      await bSay('✅ ' + modalProductoActual, 400);
+      await bSay('ℹ️ Este producto se vende en paquetes de 50 cajas × 100 guantes (5,000 guantes por paquete).', 600);
+      await bSay('¿Cuántos paquetes necesitas?', 400);
+    } else {
+      step = 'talla';
+      await bSay('✅ ' + modalProductoActual, 400);
+      await bSay('¿Qué talla necesitas?', 500, TALLAS);
+    }
+  }, 350);
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const id=this.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(el){e.preventDefault();const top=el.getBoundingClientRect().top+window.scrollY-80;window.scrollTo({top,behavior:'smooth'});}
+  });
+});
+
+// ── REVEAL ──
+const rObs=new IntersectionObserver(es=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),i*90);rObs.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+// ── BOT + RAILWAY ──
+const RAILWAY = 'https://inventariojkm-production-64a8.up.railway.app/api/v1';
+const PROD_TIPO = {
+  'Guante de Polietileno':     'GUANTE_POLIETILENO',
+  'Guante de Polipapel':       'GUANTE_POLIPAPEL',
+  'Guante de Latex con polvo': 'GUANTE_LATEX',
+  'Guante de Latex sin polvo': 'GUANTE_LATEX',
+  'Guante de Nitrilo':         'GUANTE_NITRILO',
+  'Cofia de Polipropileno':    'COFIA',
+  'Mandil Desechable':         'MANDIL_POLIETILENO',
+  'Cubrebocas':                'CUBRE_BOCAS'
+};
+async function registrarPedido(order) {
+  try {
+    const tipo = PROD_TIPO[order.prod];
+    if (!tipo) return false;
+    const res = await fetch(RAILWAY+'/productos?tipo='+tipo);
+    const lista = await res.json();
+    if (!lista.length) return false;
+    const productoId = lista[0].id;
+    const ref = 'WEB-' + Date.now().toString().slice(-6);
+    const notas = 'Cliente: '+order.nombre+' | Empresa: '+order.empresa+' | Tel: '+order.tel+' | Talla: '+order.talla;
+    const r = await fetch(RAILWAY+'/productos/'+productoId+'/salida', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ tipo:'SALIDA', cantidad: Number(order.cant), referencia: ref, notas })
+    });
+    return r.ok;
+  } catch(e) { return false; }
+}
+let botOpen=false,step='idle',order={};
+const PRODS=['Guante de Polietileno','Guante de Polipapel','Guante de Látex con polvo','Guante de Látex sin polvo','Guante de Nitrilo','Cofia de Polipropileno','Mandil Desechable','Cubrebocas'];
+const SIN_TALLA=['Guante de Polietileno','Guante de Polipapel'];
+const TALLAS=['Chico (S)','Mediano (M)','Grande (L)','Extra Grande (XL)'];
+
+function toggleBot(){
+  botOpen=!botOpen;
+  document.getElementById('botWin').classList.toggle('open',botOpen);
+  if(botOpen&&!document.getElementById('botMsgs').children.length)initBot();
+}
+function addMsg(t,w='b'){
+  const m=document.getElementById('botMsgs'),d=document.createElement('div');
+  d.className='bmsg '+w;d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;
+}
+function addTyping(){
+  const m=document.getElementById('botMsgs'),d=document.createElement('div');
+  d.className='bmsg b';d.id='btyp';d.innerHTML='<div class="typing"><span></span><span></span><span></span></div>';
+  m.appendChild(d);m.scrollTop=m.scrollHeight;
+}
+function rmTyping(){const t=document.getElementById('btyp');if(t)t.remove();}
+function setOpts(opts){
+  const el=document.getElementById('botOpts');el.innerHTML='';
+  opts.forEach(o=>{const b=document.createElement('button');b.className='bopt';b.textContent=o;b.onclick=()=>{addMsg(o,'u');el.innerHTML='';handleOpt(o);};el.appendChild(b);});
+}
+function bSay(t,d=650,opts=[]){
+  return new Promise(r=>{addTyping();setTimeout(()=>{rmTyping();addMsg(t);if(opts.length)setOpts(opts);r();},d);});
+}
+async function initBot(){
+  step='start';order={};
+  await bSay('¡Hola! 👋 Bienvenido a JKM Industrial.',700);
+  await bSay('¿En qué te puedo ayudar hoy?',400,['📦 Hacer un pedido','🛍️ Conocer productos','📞 Hablar con un asesor']);
+}
+async function handleOpt(o){
+  if(o.includes('Hacer un pedido')||o==='Sí, hacer pedido'){
+    step='prod';await bSay('¡Excelente! ¿Qué producto necesitas?',650,PRODS);
+  } else if(o.includes('Conocer productos')){
+    await bSay('Fabricamos:\n• Guante de Polietileno\n• Guante de Polipapel\n• Guantes de Látex y Nitrilo\n• Cofias de Polipropileno\n• Mandiles Desechables\n• Cubrebocas',800);
+    await bSay('¿Deseas hacer un pedido?',400,['📦 Hacer un pedido','📞 Hablar con un asesor']);
+  } else if(o.includes('Hablar con')){
+    await bSay('Puedes contactarnos directamente:\n\n📞 (55) 59 31 70 57\n📞 (55) 59 31 70 58\n✉️ jkm_guantes@hotmail.com\n\nHorario: Lunes a Viernes 9am – 6pm',900);
+    await bSay('¿Deseas registrar un pedido aquí?',400,['📦 Sí, hacer pedido','❌ No, gracias']);
+  } else if(o==='❌ No, gracias'){
+    await bSay('¡Hasta pronto! 👋 Recuerda que estamos a tus órdenes.',600);step='done';
+  } else if(PRODS.includes(o)&&step==='prod'){
+    order.prod=o;
+    await bSay('✅ '+o,500);
+    if(SIN_TALLA.includes(o)){
+      order.talla='N/A'; step='cant';
+      await bSay('ℹ️ Este producto se vende en paquetes de 50 cajas. Cada caja contiene 100 guantes (5,000 guantes por paquete).',700);
+      await bSay('¿Cuántos paquetes necesitas?',400);
+    } else {
+      step='talla';
+      await bSay('¿Qué talla necesitas?',400,TALLAS);
+    }
+  } else if(TALLAS.includes(o)&&step==='talla'){
+    order.talla=o;step='cant';
+    await bSay('✅ Talla: '+o,500);
+    await bSay('¿Qué cantidad necesitas? (ej: 500 piezas, 3 cajas)',500);
+  } else if(o.includes('✅ Confirmar')){
+    step='nombre';
+    await bSay('¡Perfecto! Para procesar tu pedido necesito tus datos.',600);
+    await bSay('¿Cuál es tu nombre completo?',400);
+  } else if(o.includes('✏️ Modificar')){
+    step='prod';order={};await bSay('Claro, empecemos de nuevo. ¿Qué producto necesitas?',600,PRODS);
+  } else if(o==='📦 Hacer otro pedido'){
+    order={};step='idle';await initBot();
+  }
+}
+async function handleText(t){
+  addMsg(t,'u');
+  if(step==='cant'){
+    order.cant=t;step='confirm';
+    const tallaLine=order.talla!=='N/A'?'\n📏 Talla: '+order.talla:'';
+    await bSay('Resumen de tu pedido:\n\n🧤 '+order.prod+tallaLine+'\n📦 Cantidad: '+t,700);
+    await bSay('¿Todo correcto?',300,['✅ Confirmar pedido','✏️ Modificar pedido']);
+  } else if(step==='nombre'){
+    order.nombre=t;step='empresa';
+    await bSay('Gracias, '+t+'. ¿A qué empresa perteneces? (escribe "Particular" si es personal)',600);
+  } else if(step==='empresa'){
+    order.empresa=t;step='tel';
+    await bSay('¿Cuál es tu número de teléfono?',600);
+  } else if(step==='tel'){
+    order.tel=t; step='procesando';
+    await bSay('⏳ Registrando tu pedido...',500);
+
+    // Registrar en Railway
+    const exito = await registrarPedido(order);
+
+    const tl=order.talla!=='N/A'?'\n📏 Talla: '+order.talla:'';
+    await bSay('¡Listo! 🎉 Tu pedido fue recibido:\n\n🧤 '+order.prod+tl+'\n📦 '+order.cant+' cajas\n🏢 '+order.empresa+'\n📞 '+order.tel,900);
+    await bSay('Un asesor de JKM te contactará pronto para confirmar precio y fecha de entrega. ¡Gracias por tu preferencia! 💙',700);
+    step='done';
+    setOpts(['📦 Hacer otro pedido']);
+  } else {
+    await bSay('¿En qué te puedo ayudar?',400,['📦 Hacer un pedido','🛍️ Conocer productos','📞 Hablar con un asesor']);
+  }
+}
+function sendMsg(){
+  const inp=document.getElementById('botInp'),t=inp.value.trim();
+  if(!t)return;inp.value='';
+  document.getElementById('botOpts').innerHTML='';
+  handleText(t);
+}
+</script>
+</body>
+</html>
